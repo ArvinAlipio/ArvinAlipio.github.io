@@ -20,7 +20,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Inter', 'sans-serif'],
+				sans: ['"Instrument Sans"', 'sans-serif'],
+				heading: ['Sora', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

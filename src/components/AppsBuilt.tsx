@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Layers3, Smartphone } from "lucide-react";
+import Reveal from "./Reveal";
 import Section from "./Section";
 
 const apps = [
@@ -80,92 +81,90 @@ const apps = [
 
 const AppsBuilt = () => {
   return (
-    <Section id="apps" className="bg-muted/40">
-      <div className="text-center mb-12 animate-fade-in">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent mb-3">
-          Featured Work
-        </p>
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
+    <Section id="apps" className="section-wash">
+      <Reveal className="text-center mb-14">
+        <span className="eyebrow">Featured work</span>
+        <h2 className="text-3xl md:text-5xl font-bold mt-5">
           Apps <span className="gradient-text">Built</span>
         </h2>
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+        <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 leading-relaxed">
           Four product-led app builds that show how I approach mobile UX, local-first architecture,
-          premium feature design, and MVP execution.
+          premium feature design, and execution that stays grounded in actual user behavior.
         </p>
-      </div>
+      </Reveal>
 
       <div className="grid gap-6">
-        {apps.map((app) => (
-          <article
-            key={app.name}
-            className="rounded-3xl border bg-card shadow-sm overflow-hidden"
-          >
-            <div className="grid lg:grid-cols-[220px_1fr]">
-              <div className="bg-gradient-to-br from-accent/10 via-background to-blue-500/10 p-8 flex items-center justify-center">
-                <div className="w-32 h-32 md:w-36 md:h-36 rounded-[28px] overflow-hidden shadow-lg ring-1 ring-border bg-white">
-                  <img
-                    src={app.image}
-                    alt={`${app.name} app icon`}
-                    className="w-full h-full object-cover"
-                  />
+        {apps.map((app, index) => (
+          <Reveal key={app.name} delay={index * 80}>
+            <article className="group premium-card overflow-hidden relative">
+              <div className="card-hover-ring" />
+              <div className="relative grid lg:grid-cols-[240px_1fr]">
+                <div className="mesh-panel p-8 md:p-10 flex items-center justify-center">
+                  <div className="w-32 h-32 md:w-36 md:h-36 rounded-[30px] overflow-hidden shadow-[0_28px_48px_-28px_rgba(15,42,99,0.65)] ring-1 ring-white/80 bg-white magnetic-icon">
+                    <img
+                      src={app.image}
+                      alt={`${app.name} app icon`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="p-6 md:p-8 lg:p-10 relative">
+                  <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                    <div className="max-w-3xl">
+                      <h3 className="text-2xl md:text-3xl font-bold">{app.fullName}</h3>
+                      <p className="text-base md:text-lg text-muted-foreground mt-3 leading-relaxed">{app.summary}</p>
+                    </div>
+
+                    <Button asChild className="rounded-full bg-accent px-5 text-white shrink-0 hover:bg-accent/92">
+                      <a href={app.marketingUrl} target="_blank" rel="noreferrer">
+                        {`View ${app.name} Site`}
+                        <ArrowUpRight className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  </div>
+
+                  <div className="grid gap-6 mt-8 md:grid-cols-3">
+                    <div className="rounded-2xl border border-white/70 bg-white/65 p-4">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                        <Layers3 className="h-4 w-4 text-accent" />
+                        What it solves
+                      </div>
+                      <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{app.problem}</p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/70 bg-white/65 p-4">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                        <Smartphone className="h-4 w-4 text-accent" />
+                        How I built it
+                      </div>
+                      <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{app.approach}</p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/70 bg-white/65 p-4">
+                      <div className="text-sm font-semibold text-foreground">Build highlights</div>
+                      <ul className="space-y-2 text-sm text-muted-foreground mt-3">
+                        {app.highlights.map((item) => (
+                          <li key={item} className="flex gap-2">
+                            <span className="text-accent">-</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 mt-6">
+                    {app.stack.map((item) => (
+                      <Badge key={item} variant="secondary" className="rounded-full border-white/70 bg-white/75 px-3 py-1 text-foreground/80">
+                        {item}
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
               </div>
-
-              <div className="p-6 md:p-8">
-                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                  <div className="max-w-3xl">
-                    <h3 className="text-2xl font-bold">{app.fullName}</h3>
-                    <p className="text-base md:text-lg text-muted-foreground mt-2">{app.summary}</p>
-                  </div>
-
-                  <Button asChild className="bg-accent hover:bg-accent/90 text-white shrink-0">
-                    <a href={app.marketingUrl} target="_blank" rel="noreferrer">
-                      {`View ${app.name} Site`}
-                      <ArrowUpRight className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                </div>
-
-                <div className="grid gap-6 mt-8 md:grid-cols-3">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                      <Layers3 className="h-4 w-4 text-accent" />
-                      What it solves
-                    </div>
-                    <p className="text-sm text-muted-foreground">{app.problem}</p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                      <Smartphone className="h-4 w-4 text-accent" />
-                      How I built it
-                    </div>
-                    <p className="text-sm text-muted-foreground">{app.approach}</p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="text-sm font-semibold text-foreground">Build highlights</div>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
-                      {app.highlights.map((item) => (
-                        <li key={item} className="flex gap-2">
-                          <span className="text-accent">-</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mt-6">
-                  {app.stack.map((item) => (
-                    <Badge key={item} variant="secondary" className="px-3 py-1">
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </article>
+            </article>
+          </Reveal>
         ))}
       </div>
     </Section>

@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import Reveal from "./Reveal";
 import Section from "./Section";
 
 const primaryServices = [
@@ -50,7 +51,7 @@ const secondaryServices = [
     title: "AI Automation Workflows",
     bestFor: "Best for businesses and teams looking to reduce repetitive work with practical AI-assisted workflows.",
     outcome:
-      "I build straightforward AI automation flows for research, drafting, task support, and process acceleration using tools I actively know and can work with productively.",
+      "I build straightforward AI automation flows for research, drafting, task support, and process acceleration using tools I actively know and can use productively.",
     proof:
       "Strongest fit includes Generative AI workflows, OpenAI and ChatGPT integrations, Codex-assisted implementation, and n8n-based automation pipelines.",
     tags: ["Generative AI", "OpenAI", "ChatGPT", "Codex", "n8n"],
@@ -86,93 +87,111 @@ const coreTechnologies = [
 const Skills = () => {
   return (
     <Section id="skills">
-      <div className="text-center mb-16 animate-fade-in">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6">
-          Skills & <span className="gradient-text">Services</span>
+      <Reveal className="text-center mb-14">
+        <span className="eyebrow">Skills and services</span>
+        <h2 className="text-3xl md:text-5xl font-bold mt-5">
+          A focused mix of delivery, engineering,
+          <span className="gradient-text"> and practical support</span>
         </h2>
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+        <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 leading-relaxed">
           The strongest fit is freelance product and engineering work: full-stack web apps, API delivery,
           and mobile app builds, with Agile PM and AI automation as secondary support.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="space-y-8 animate-fade-in">
+      <div className="space-y-8">
         <div>
-          <h3 className="text-2xl font-bold mb-2">Primary Services</h3>
-          <p className="text-muted-foreground mb-6">
-            Outcome-focused offers for freelance clients and product teams.
-          </p>
+          <Reveal className="mb-6">
+            <h3 className="text-2xl font-bold">Primary Services</h3>
+            <p className="text-muted-foreground mt-2">
+              Outcome-focused offers for freelance clients and product teams.
+            </p>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {primaryServices.map((service) => (
-              <article key={service.title} className="bg-card border rounded-2xl p-6 shadow-sm">
-                <h4 className="text-xl font-semibold">{service.title}</h4>
-                <p className="text-sm font-medium text-accent mt-3">{service.bestFor}</p>
-                <p className="text-muted-foreground mt-4">{service.outcome}</p>
-                <p className="text-sm text-muted-foreground mt-4">{service.proof}</p>
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {service.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary" className="px-3 py-1">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </article>
+            {primaryServices.map((service, index) => (
+              <Reveal key={service.title} delay={index * 80}>
+                <article className="group premium-card p-6 md:p-7 relative overflow-hidden h-full">
+                  <div className="card-hover-ring" />
+                  <div className="relative">
+                    <h4 className="text-xl font-semibold">{service.title}</h4>
+                    <p className="text-sm font-medium text-accent mt-3">{service.bestFor}</p>
+                    <p className="text-muted-foreground mt-4 leading-relaxed">{service.outcome}</p>
+                    <p className="text-sm text-muted-foreground mt-4 leading-relaxed">{service.proof}</p>
+                    <div className="flex flex-wrap gap-2 mt-5">
+                      {service.tags.map((tag) => (
+                        <Badge key={tag} variant="secondary" className="rounded-full border-white/70 bg-white/75 px-3 py-1 text-foreground/80">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
 
         <div>
-          <h3 className="text-2xl font-bold mb-2">Secondary Support</h3>
-          <p className="text-muted-foreground mb-6">
-            Helpful when a project needs stronger delivery structure or practical AI-assisted workflows.
-          </p>
+          <Reveal className="mb-6">
+            <h3 className="text-2xl font-bold">Secondary Support</h3>
+            <p className="text-muted-foreground mt-2">
+              Helpful when a project needs stronger delivery structure or practical AI-assisted workflows.
+            </p>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {secondaryServices.map((service) => (
-              <article key={service.title} className="bg-card border rounded-2xl p-6 shadow-sm">
-                <h4 className="text-xl font-semibold">{service.title}</h4>
-                <p className="text-sm font-medium text-accent mt-3">{service.bestFor}</p>
-                <p className="text-muted-foreground mt-4">{service.outcome}</p>
-                <p className="text-sm text-muted-foreground mt-4">{service.proof}</p>
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {service.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary" className="px-3 py-1">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </article>
+            {secondaryServices.map((service, index) => (
+              <Reveal key={service.title} delay={index * 90}>
+                <article className="group premium-card p-6 md:p-7 relative overflow-hidden h-full">
+                  <div className="card-hover-ring" />
+                  <div className="relative">
+                    <h4 className="text-xl font-semibold">{service.title}</h4>
+                    <p className="text-sm font-medium text-accent mt-3">{service.bestFor}</p>
+                    <p className="text-muted-foreground mt-4 leading-relaxed">{service.outcome}</p>
+                    <p className="text-sm text-muted-foreground mt-4 leading-relaxed">{service.proof}</p>
+                    <div className="flex flex-wrap gap-2 mt-5">
+                      {service.tags.map((tag) => (
+                        <Badge key={tag} variant="secondary" className="rounded-full border-white/70 bg-white/75 px-3 py-1 text-foreground/80">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
 
-        <article className="bg-card border rounded-2xl p-6 shadow-sm">
-          <h3 className="text-2xl font-bold">How I Work</h3>
-          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 mt-5">
-            <div className="space-y-3">
-              {workStyle.map((item) => (
-                <div key={item} className="flex gap-3 text-muted-foreground">
-                  <span className="text-accent font-semibold">-</span>
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-3">
-                Core Technologies
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {coreTechnologies.map((item) => (
-                  <Badge key={item} variant="outline" className="px-3 py-1">
-                    {item}
-                  </Badge>
+        <Reveal>
+          <article className="premium-card p-6 md:p-8">
+            <h3 className="text-2xl font-bold">How I Work</h3>
+            <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 mt-6">
+              <div className="space-y-3">
+                {workStyle.map((item) => (
+                  <div key={item} className="flex gap-3 text-muted-foreground leading-relaxed">
+                    <span className="text-accent font-semibold">-</span>
+                    <span>{item}</span>
+                  </div>
                 ))}
               </div>
+
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-3">
+                  Core Technologies
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {coreTechnologies.map((item) => (
+                    <Badge key={item} variant="outline" className="rounded-full bg-white/70 px-3 py-1">
+                      {item}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </Reveal>
       </div>
     </Section>
   );

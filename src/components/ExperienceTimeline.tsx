@@ -1,3 +1,4 @@
+import Reveal from "./Reveal";
 import Section from "./Section";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
@@ -72,50 +73,51 @@ const timelineItems = [
 
 const ExperienceTimeline = () => {
   return (
-    <Section id="experience">
-      <div className="text-center mb-12 animate-fade-in">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent mb-3">
-          Experience
-        </p>
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
+    <Section id="experience" className="section-wash">
+      <Reveal className="text-center mb-14">
+        <span className="eyebrow">Experience</span>
+        <h2 className="text-3xl md:text-5xl font-bold mt-5">
           Engineering <span className="gradient-text">Journey</span>
         </h2>
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+        <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 leading-relaxed">
           Seven-plus years across product delivery, client work, internal platforms, and Agile team execution.
         </p>
-      </div>
+      </Reveal>
 
       <div className="space-y-6 max-w-5xl mx-auto">
-        {timelineItems.map((item) => (
-          <article key={`${item.company}-${item.title}`} className="rounded-2xl border bg-card p-6 shadow-sm">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start">
-              <Avatar className="w-16 h-16 border shadow-sm">
-                <AvatarImage src={item.logo} alt={item.company} />
-                <AvatarFallback>{item.company.substring(0, 2)}</AvatarFallback>
-              </Avatar>
+        {timelineItems.map((item, index) => (
+          <Reveal key={`${item.company}-${item.title}`} delay={index * 70}>
+            <article className="group premium-card p-6 md:p-7 relative overflow-hidden">
+              <div className="card-hover-ring" />
+              <div className="relative flex flex-col gap-5 md:flex-row md:items-start">
+                <Avatar className="w-16 h-16 border border-white shadow-md">
+                  <AvatarImage src={item.logo} alt={item.company} />
+                  <AvatarFallback>{item.company.substring(0, 2)}</AvatarFallback>
+                </Avatar>
 
-              <div className="flex-1">
-                <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
-                  <div>
-                    <h3 className="text-xl font-bold text-[#001f54]">{item.title}</h3>
-                    <p className="text-accent font-medium">{item.company}</p>
+                <div className="flex-1">
+                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-[#0f2a63]">{item.title}</h3>
+                      <p className="text-accent font-medium mt-1">{item.company}</p>
+                    </div>
+                    <p className="self-start rounded-full border border-white/80 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                      {item.year}
+                    </p>
                   </div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    {item.year}
-                  </p>
-                </div>
 
-                <ul className="mt-4 space-y-2 text-muted-foreground">
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-2">
-                      <span className="text-accent">-</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="mt-5 space-y-3 text-muted-foreground">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight} className="flex gap-3 leading-relaxed">
+                        <span className="text-accent font-semibold">-</span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </Reveal>
         ))}
       </div>
     </Section>
