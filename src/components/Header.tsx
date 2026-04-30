@@ -1,5 +1,4 @@
-
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
@@ -9,8 +8,9 @@ const Header = () => {
 
   const navItems = [
     { name: "Home", href: "#hero" },
+    { name: "Apps", href: "#apps" },
     { name: "About", href: "#about" },
-    { name: "Timeline", href: "#timeline" },
+    { name: "Experience", href: "#experience" },
     { name: "Skills", href: "#skills" },
     { name: "Contact", href: "#contact" },
   ];
@@ -40,10 +40,9 @@ const Header = () => {
             href="#hero"
             className="text-xl md:text-2xl font-extrabold tracking-tighter gradient-text"
           >
-           Arvin Alipio Portfolio<span className="text-accent">.</span>
+            Arvin Alipio<span className="text-accent">.</span>
           </a>
 
-          {/* Desktop Menu */}
           <nav className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <a
@@ -59,7 +58,6 @@ const Header = () => {
             </Button>
           </nav>
 
-          {/* Mobile Menu Button */}
           <Button
             variant="ghost"
             size="icon"
@@ -71,7 +69,6 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-background border-t">
           <div className="container mx-auto max-w-6xl px-6 py-4 flex flex-col space-y-4">

@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Section from "./Section";
@@ -11,18 +10,17 @@ const Contact = () => {
           Get in <span className="gradient-text">Touch</span>
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Interested in working together? Feel free to contact me for any project or collaboration.
+          If you need help with a web app, API, mobile app, or delivery-focused product build, I am open to freelance conversations.
         </p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-12 items-center max-w-6xl mx-auto">
-        {/* Contact Information */}
         <div className="w-full md:w-1/2 space-y-6 animate-fade-in-left">
           <Card>
             <CardHeader>
               <CardTitle>Contact Information</CardTitle>
               <CardDescription>
-                You can reach me through any of these channels.
+                Reach out if you have a project, contract opportunity, or product idea to discuss.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -30,18 +28,22 @@ const Contact = () => {
                 <Mail className="h-6 w-6 text-accent mt-0.5" />
                 <div>
                   <h3 className="font-semibold">Email</h3>
-                  <p className="text-muted-foreground mt-1">arvinalipio@gmail.com</p>
+                  <a href="mailto:arvinalipio@gmail.com" className="text-muted-foreground mt-1 block hover:text-accent transition-colors">
+                    arvinalipio@gmail.com
+                  </a>
                 </div>
               </div>
-              
+
               <div className="flex items-start space-x-4">
                 <Phone className="h-6 w-6 text-accent mt-0.5" />
                 <div>
                   <h3 className="font-semibold">Phone</h3>
-                  <p className="text-muted-foreground mt-1">+63 (925) 568-1548</p>
+                  <a href="tel:+639255681548" className="text-muted-foreground mt-1 block hover:text-accent transition-colors">
+                    +63 (925) 568-1548
+                  </a>
                 </div>
               </div>
-              
+
               <div className="flex items-start space-x-4">
                 <MapPin className="h-6 w-6 text-accent mt-0.5" />
                 <div>
@@ -52,27 +54,24 @@ const Contact = () => {
             </CardContent>
           </Card>
 
-          {/* Availability Card */}
           <Card className="bg-accent text-white">
             <CardContent className="pt-6">
-              <h3 className="text-xl font-semibold mb-2">Currently Available</h3>
+              <h3 className="text-xl font-semibold mb-2">Current Availability</h3>
               <p className="opacity-90">
-                I'm currently available for freelance work. 
-                Let's discuss how I can help with your project!
+                Available for freelance development work, with secondary support for Agile PM and AI automation initiatives.
               </p>
             </CardContent>
           </Card>
         </div>
 
-        {/* Image Section */}
         <div className="w-full md:w-1/2 animate-fade-in-right relative">
           <div className="aspect-square max-w-md mx-auto relative">
             <div className="absolute inset-0 rounded-2xl border-2 border-accent/20 transform rotate-6"></div>
             <div className="h-full w-full bg-gradient-to-br from-accent/20 to-blue-500/20 rounded-2xl overflow-hidden">
               <div className="h-full w-full flex items-center justify-center text-accent">
                 <div className="w-full h-full bg-muted flex items-center justify-center">
-                  <img 
-                    src="/profile_picture_2.jpg" 
+                  <img
+                    src="/profile_picture_2.jpg"
                     alt="Profile picture"
                     className="w-full h-full object-cover"
                   />
@@ -80,7 +79,6 @@ const Contact = () => {
               </div>
             </div>
           </div>
-          {/* Code snippet decoration */}
           <div className="absolute -bottom-4 -right-4 bg-card p-3 rounded-md shadow-lg border rotate-3 hidden md:block">
             <pre className="text-xs text-muted-foreground">
               <code>{'const connect = async () => {\n  await sayHello();\n}'}</code>
@@ -93,4 +91,3 @@ const Contact = () => {
 };
 
 export default Contact;
-
